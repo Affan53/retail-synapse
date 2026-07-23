@@ -24,7 +24,7 @@ export default function LoginPage(){
       <div style={S.card}>
         <Link to="/" style={S.brand}>Retail<span style={{color:'#6366f1'}}>Synapse</span> AI</Link>
         <h1 style={S.title}>Welcome back</h1><p style={S.sub}>Sign in to continue</p>
-        <button onClick={()=>window.location.href=`${API}/auth/google`} style={S.gBtn} onMouseEnter={e=>e.currentTarget.style.background='rgba(255,255,255,0.1)'} onMouseLeave={e=>e.currentTarget.style.background='rgba(255,255,255,0.06)'}><GIcon/> Continue with Google</button>
+        <button onClick={()=>window.location.href=`${API}/api/google`} style={S.gBtn} onMouseEnter={e=>e.currentTarget.style.background='rgba(255,255,255,0.1)'} onMouseLeave={e=>e.currentTarget.style.background='rgba(255,255,255,0.06)'}><GIcon/> Continue with Google</button>
         <div style={{display:'flex',alignItems:'center',gap:12,margin:'1.25rem 0'}}><div style={{flex:1,height:1,background:'rgba(255,255,255,0.08)'}}/><span style={{fontSize:12,color:'rgba(255,255,255,0.25)'}}>or with email</span><div style={{flex:1,height:1,background:'rgba(255,255,255,0.08)'}}/></div>
         <form onSubmit={handleSubmit}>
           <div style={S.field}><label style={S.lbl}>Email address</label><input style={S.inp} type="email" placeholder="you@example.com" value={form.email} onChange={set('email')} autoFocus onFocus={e=>e.target.style.borderColor='#6366f1'} onBlur={e=>e.target.style.borderColor='rgba(255,255,255,0.1)'}/></div>
