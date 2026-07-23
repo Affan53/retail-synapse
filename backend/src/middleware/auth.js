@@ -1,0 +1,4 @@
+const {verify}=require('../utils/jwt'),User=require('../models/User');
+const protect=async(req,res,next)=>{try{const auth=req.headers.authorization;if(!auth?.startsWith('Bearer '))return res.status(401).json({success:false,message:'Not authenticated.'});const d=verify(auth.split(' ')[1]);const user=await User.findById(d.id);if(!user)return res.status(401).json({success:false,message:'User not found.'});if(!user.isVerified)return res.status(401).json({success:false,message:'Email not verified.'});req.user=user;next();}catch{return res.status(401).json({success:false,message:'Invalid or expired token.'});}};
+const restrictTo=(...roles)=>(req,res,next)=>{if(!roles.includes(req.user.role))return res.status(403).json({success:false,message:'Access denied.'});next();};
+module.exports={protect,restrictTo};
